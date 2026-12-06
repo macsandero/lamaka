@@ -38,6 +38,7 @@ return [
     */
 
     'guards' => [
+        'workshop' => ['driver' => 'session', 'provider' => 'workshop_operators'],
         'web' => [
             'driver' => 'session',
             'provider' => 'users',
@@ -62,6 +63,10 @@ return [
     */
 
     'providers' => [
+        'workshop_operators' => [
+            'driver' => 'eloquent',
+            'model' => App\Models\WorkshopOperator::class,
+        ],
         'users' => [
             'driver' => 'eloquent',
             'model' => env('AUTH_MODEL', User::class),

@@ -6,6 +6,7 @@ use App\Http\Controllers\ArtWorkshopRegistrationController;
 use App\Http\Controllers\BookingCalendarController;
 use App\Http\Controllers\BookingSubmissionController;
 use App\Http\Controllers\EggSalesController;
+use App\Http\Controllers\WorkshopOfficeController;
 use App\Models\Animal;
 use App\Models\BookingFormField;
 use App\Models\BookingFormSetting;
@@ -22,6 +23,13 @@ Route::view('/an-other/registrati', 'an-other-register')->name('an-other.registe
 Route::post('/an-other/registrati', [ArtWorkshopRegistrationController::class, 'store'])
     ->middleware('throttle:6,1')
     ->name('an-other.store');
+
+Route::prefix('an-other/gestione')->name('workshop-office.')->controller(WorkshopOfficeController::class)->group(function () {
+    Route::get('/', 'index')->name('index');
+    Route::post('/accesso', 'login')->middleware('throttle:5,1')->name('login');
+    Route::post('/esci', 'logout')->name('logout');
+    Route::get('/registrazioni.xlsx', 'download')->name('download');
+});
 
 Route::get('/lingua/{locale}', function (string $locale) {
     abort_unless(in_array($locale, ['it', 'en'], true), 404);

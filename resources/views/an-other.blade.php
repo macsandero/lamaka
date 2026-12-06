@@ -1,65 +1,6 @@
-<!DOCTYPE html>
-<html lang="it">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="robots" content="noindex, nofollow">
-    <meta name="description" content="An-Other (green world), Bottega d’artista. Laboratorio di arte sociale presso la Fondazione Marchesani di Venezia.">
-    <title>An-Other (green world) — Bottega d’artista</title>
-    <style>
-        * { box-sizing: border-box; }
-        html { background: #fff; color: #242121; }
-        body { margin: 0; font-family: Arial, Helvetica, sans-serif; }
-        .project { padding: 64px 0 84px; }
-        .project-header { padding: 0 24px; text-align: center; }
-        .foundation-logo {
-            display: block;
-            width: 120px;
-            height: auto;
-            margin: 0 auto 56px;
-            filter: invert(1);
-        }
-        h1 { margin: 0; font-size: 36px; font-weight: 700; line-height: 1.15; }
-        .project-subtitle { margin: 2px 0 0; font-size: 26px; font-weight: 700; line-height: 1.2; }
-        .project-description { margin: 2px auto 0; font-size: 24px; line-height: 1.3; }
-        .project-image { width: 71%; max-width: 1120px; margin: 82px auto 0; }
-        .project-image img {
-            display: block;
-            width: 100%;
-            height: auto;
-            aspect-ratio: 1549 / 840;
-            object-fit: fill;
-        }
-        .project-details {
-            display: grid;
-            grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-            gap: 8px 24px;
-            width: 71%;
-            max-width: 1120px;
-            margin: 24px auto 0;
-            font-size: 16px;
-            line-height: 1.5;
-        }
-        .project-details dt { display: inline; font-weight: 700; }
-        .project-details dd { display: inline; margin: 0; }
-        .project-details .schedule { grid-column: 1 / -1; }
-        @media (max-width: 1023px) {
-            .project-details { grid-template-columns: minmax(0, 1fr); }
-        }
-        @media (max-width: 767px) {
-            .project { padding: 36px 0 40px; }
-            .project-header { padding: 0 20px; }
-            .foundation-logo { width: 84px; margin-bottom: 36px; }
-            h1 { max-width: 560px; margin-inline: auto; font-size: clamp(24px, 6.2vw, 30px); line-height: 1.15; text-wrap: balance; }
-            .project-subtitle { margin-top: 8px; font-size: 21px; }
-            .project-description { max-width: 540px; margin-top: 12px; font-size: 18px; line-height: 1.4; text-wrap: balance; }
-            .project-image { width: calc(100% - 40px); margin-top: 36px; }
-            .project-details { width: calc(100% - 40px); margin-top: 20px; }
-        }
-    </style>
-</head>
-<body>
-    <main class="project">
+@extends('layouts.an-other')
+
+@section('content')
         <header class="project-header">
             <img class="foundation-logo" src="{{ asset('images/an-other/fondazione-marchesani.png') }}" width="120" height="86" alt="Fondazione Giorgio e Armanda Marchesani">
             <h1>An-Other (green world)</h1>
@@ -91,6 +32,38 @@
                 <dd>un incontro settimanale di 3 ore aperto, il martedì pomeriggio.</dd>
             </div>
         </dl>
-    </main>
-</body>
-</html>
+        <section class="project-actions" aria-label="Partecipa e scopri il laboratorio">
+            <div class="action-item">
+                <p>Registrati se sei interessato a partecipare o ad essere coinvolto nel prossimo laboratorio.</p>
+                <a class="project-button" href="{{ route('an-other.register') }}" data-open-registration aria-haspopup="dialog" aria-controls="registrazione">REGISTRATI</a>
+            </div>
+            <div class="action-item">
+                <p>Scopri il progetto, le attività e a chi si rivolge il laboratorio.</p>
+                <a class="project-button secondary" href="{{ route('an-other.information') }}">Maggiori informazioni</a>
+            </div>
+        </section>
+        <details class="project-contacts" id="contatti">
+            <summary>Contatti</summary>
+            <div class="contact-list">
+                <p><strong>Nicoletta Battistel</strong><br>
+                    <a href="mailto:nicolbatt@gmail.com">nicolbatt@gmail.com</a><br>
+                    Cell. <a href="tel:+393804533559">3804533559</a>
+                </p>
+                <p><strong>Paolo Segalla</strong><br>
+                    <a href="mailto:segallapaolo@yahoo.com">segallapaolo@yahoo.com</a><br>
+                    Cell. <a href="tel:+393334546844">3334546844</a>
+                </p>
+                <p class="foundation-contact"><strong>Fondazione Marchesani</strong><br>
+                    <a href="https://fondazionemarchesani.org/">fondazionemarchesani.org</a>
+                </p>
+            </div>
+        </details>
+        <dialog class="registration-dialog" id="registrazione" aria-labelledby="registration-title">
+            <div class="dialog-header">
+                <h2 id="registration-title">Registrati</h2>
+                <button class="dialog-close" type="button" data-close-registration>Chiudi</button>
+            </div>
+            <p class="form-intro">Registrati se sei interessato a partecipare o ad essere coinvolto nel prossimo laboratorio.</p>
+            @include('partials.an-other-registration-form')
+        </dialog>
+@endsection

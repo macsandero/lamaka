@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AdminLoginController;
 use App\Http\Controllers\AdminPasswordSetupController;
+use App\Http\Controllers\ArtWorkshopRegistrationController;
 use App\Http\Controllers\BookingCalendarController;
 use App\Http\Controllers\BookingSubmissionController;
 use App\Http\Controllers\EggSalesController;
@@ -16,6 +17,11 @@ use App\Models\LegalPage;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/an-other', 'an-other')->name('an-other');
+Route::view('/an-other/informazioni', 'an-other-information')->name('an-other.information');
+Route::view('/an-other/registrati', 'an-other-register')->name('an-other.register');
+Route::post('/an-other/registrati', [ArtWorkshopRegistrationController::class, 'store'])
+    ->middleware('throttle:6,1')
+    ->name('an-other.store');
 
 Route::get('/lingua/{locale}', function (string $locale) {
     abort_unless(in_array($locale, ['it', 'en'], true), 404);

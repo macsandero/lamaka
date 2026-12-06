@@ -14,7 +14,7 @@
         .project-header { padding: 0 24px; text-align: center; }
         .foundation-logo {
             display: block;
-            width: 240px;
+            width: 120px;
             height: auto;
             margin: 0 auto 56px;
             filter: invert(1);
@@ -33,7 +33,7 @@
         @media (max-width: 767px) {
             .project { padding: 36px 0 40px; }
             .project-header { padding: 0 20px; }
-            .foundation-logo { width: 168px; margin-bottom: 36px; }
+            .foundation-logo { width: 84px; margin-bottom: 36px; }
             h1 { max-width: 560px; margin-inline: auto; font-size: clamp(26px, 6.7vw, 36px); line-height: 1.15; text-wrap: balance; }
             .project-subtitle { margin-top: 8px; font-size: 24px; }
             .project-description { max-width: 540px; margin-top: 12px; font-size: 20px; line-height: 1.4; text-wrap: balance; }

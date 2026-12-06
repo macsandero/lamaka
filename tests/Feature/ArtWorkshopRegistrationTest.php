@@ -24,7 +24,7 @@ class ArtWorkshopRegistrationTest extends TestCase
             ->assertSee('Registrati se sei interessato a partecipare o ad essere coinvolto nel prossimo laboratorio o scopri di più sul progetto')
             ->assertSee(route('an-other.information'))
             ->assertSee('nicolbatt@gmail.com')
-            ->assertSee('segallapaolo@yahoo.com')
+            ->assertSee('segallapaolo@yahoo.it')
             ->assertSee('tel:+393804533559', false)
             ->assertSee('tel:+393334546844', false)
             ->assertSee('https://fondazionemarchesani.org/');

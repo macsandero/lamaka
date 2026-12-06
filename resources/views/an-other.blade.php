@@ -45,7 +45,7 @@
                     Cell. <a href="tel:+393804533559">3804533559</a>
                 </p>
                 <p><strong>Paolo Segalla</strong><br>
-                    <a href="mailto:segallapaolo@yahoo.com">segallapaolo@yahoo.com</a><br>
+                    <a href="mailto:segallapaolo@yahoo.it">segallapaolo@yahoo.it</a><br>
                     Cell. <a href="tel:+393334546844">3334546844</a>
                 </p>
                 <p class="foundation-contact"><strong>Fondazione Marchesani</strong><br>

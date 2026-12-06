@@ -19,9 +19,9 @@
             margin: 0 auto 56px;
             filter: invert(1);
         }
-        h1 { margin: 0; font-size: 42px; font-weight: 700; line-height: 1.15; }
-        .project-subtitle { margin: 2px 0 0; font-size: 32px; font-weight: 700; line-height: 1.2; }
-        .project-description { margin: 2px auto 0; font-size: 32px; line-height: 1.3; }
+        h1 { margin: 0; font-size: 36px; font-weight: 700; line-height: 1.15; }
+        .project-subtitle { margin: 2px 0 0; font-size: 26px; font-weight: 700; line-height: 1.2; }
+        .project-description { margin: 2px auto 0; font-size: 24px; line-height: 1.3; }
         .project-image { width: 71%; max-width: 1120px; margin: 82px auto 0; }
         .project-image img {
             display: block;
@@ -30,14 +30,31 @@
             aspect-ratio: 1549 / 840;
             object-fit: fill;
         }
+        .project-details {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+            gap: 8px 24px;
+            width: 71%;
+            max-width: 1120px;
+            margin: 24px auto 0;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+        .project-details dt { display: inline; font-weight: 700; }
+        .project-details dd { display: inline; margin: 0; }
+        .project-details .schedule { grid-column: 1 / -1; }
+        @media (max-width: 1023px) {
+            .project-details { grid-template-columns: minmax(0, 1fr); }
+        }
         @media (max-width: 767px) {
             .project { padding: 36px 0 40px; }
             .project-header { padding: 0 20px; }
             .foundation-logo { width: 84px; margin-bottom: 36px; }
-            h1 { max-width: 560px; margin-inline: auto; font-size: clamp(26px, 6.7vw, 36px); line-height: 1.15; text-wrap: balance; }
-            .project-subtitle { margin-top: 8px; font-size: 24px; }
-            .project-description { max-width: 540px; margin-top: 12px; font-size: 20px; line-height: 1.4; text-wrap: balance; }
+            h1 { max-width: 560px; margin-inline: auto; font-size: clamp(24px, 6.2vw, 30px); line-height: 1.15; text-wrap: balance; }
+            .project-subtitle { margin-top: 8px; font-size: 21px; }
+            .project-description { max-width: 540px; margin-top: 12px; font-size: 18px; line-height: 1.4; text-wrap: balance; }
             .project-image { width: calc(100% - 40px); margin-top: 36px; }
+            .project-details { width: calc(100% - 40px); margin-top: 20px; }
         }
     </style>
 </head>
@@ -52,6 +69,28 @@
         <figure class="project-image">
             <img src="{{ asset('images/an-other/green-world.png') }}" width="1080" height="1440" alt="Composizione astratta verde e azzurra attraversata dalla luce" fetchpriority="high">
         </figure>
+        <dl class="project-details" aria-label="Informazioni sul laboratorio">
+            <div>
+                <dt>Artista:</dt>
+                <dd>Paolo Segalla</dd>
+            </div>
+            <div>
+                <dt>Coordinamento e laboratorio gruppale:</dt>
+                <dd>Nicoletta Battistel</dd>
+            </div>
+            <div>
+                <dt>Periodo:</dt>
+                <dd>gennaio-giugno 2027</dd>
+            </div>
+            <div>
+                <dt>Gruppo:</dt>
+                <dd>3-7 soggetti</dd>
+            </div>
+            <div class="schedule">
+                <dt>Cadenza:</dt>
+                <dd>un incontro settimanale di 3 ore aperto, il martedì pomeriggio.</dd>
+            </div>
+        </dl>
     </main>
 </body>
 </html>

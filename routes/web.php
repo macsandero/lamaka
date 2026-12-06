@@ -17,6 +17,10 @@ use App\Models\HomepageContent;
 use App\Models\LegalPage;
 use Illuminate\Support\Facades\Route;
 
+// Keep old WordPress login bookmarks pointing to the current admin entry.
+Route::redirect('/wp-admin', '/admin');
+Route::redirect('/wp-login.php', '/admin/login');
+
 Route::view('/an-other', 'an-other')->name('an-other');
 Route::view('/an-other/informazioni', 'an-other-information')->name('an-other.information');
 Route::view('/an-other/registrati', 'an-other-register')->name('an-other.register');

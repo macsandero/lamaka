@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\ArtWorkshopRegistration;
+use Dompdf\Dompdf;
 use Filament\Facades\Filament;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -56,9 +57,44 @@ class WorkshopOfficeController extends Controller
         return redirect()->route('workshop-office.index');
     }
 
-    public function download(): StreamedResponse
+    private function authorizeOffice(): void
     {
         abort_unless(Auth::guard('workshop')->check() || Auth::guard('web')->user()?->canAccessPanel(Filament::getPanel('admin')), 403);
+    }
+
+    public function show(int $id): Response
+    {
+        $this->authorizeOffice();
+
+        return response()->view('admin.workshop-record', [
+            'record' => ArtWorkshopRegistration::findOrFail($id),
+        ])->header('Cache-Control', 'private, no-store');
+    }
+
+    public function pdf(?int $id = null): Response
+    {
+        $this->authorizeOffice();
+        $records = $id === null
+            ? ArtWorkshopRegistration::orderByDesc('id')->get()
+            : collect([ArtWorkshopRegistration::findOrFail($id)]);
+
+        $pdf = new Dompdf();
+        $pdf->setPaper('A4', $id === null ? 'landscape' : 'portrait');
+        $pdf->loadHtml(view('admin.workshop-pdf', ['records' => $records, 'single' => $id !== null])->render(), 'UTF-8');
+        $pdf->render();
+
+        $filename = $id === null ? 'registrazioni-laboratorio.pdf' : "registrazione-{$id}.pdf";
+
+        return response($pdf->output(), 200, [
+            'Content-Type' => 'application/pdf',
+            'Content-Disposition' => 'attachment; filename="'.$filename.'"',
+            'Cache-Control' => 'private, no-store',
+        ]);
+    }
+
+    public function download(): StreamedResponse
+    {
+        $this->authorizeOffice();
 
         return response()->streamDownload(function () {
             $options = new Options();

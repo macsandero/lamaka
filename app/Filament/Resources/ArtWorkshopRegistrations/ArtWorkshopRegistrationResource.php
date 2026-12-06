@@ -38,6 +38,9 @@ class ArtWorkshopRegistrationResource extends Resource
     {
         return $table
             ->columns([
+                IconColumn::make('open_registration')->label('Scheda')->state(true)
+                    ->icon(Heroicon::OutlinedEye)->tooltip('Apri registrazione')->hiddenFrom('md')
+                    ->url(fn (ArtWorkshopRegistration $record): string => static::getUrl('view', ['record' => $record])),
                 TextColumn::make('first_name')->label('Nome')->searchable()->sortable(),
                 TextColumn::make('last_name')->label('Cognome')->searchable()->sortable(),
                 TextColumn::make('phone')->label('Telefono')->searchable()->placeholder('—'),

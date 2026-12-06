@@ -21,6 +21,8 @@
         th, td { padding: .65rem; text-align: left; vertical-align: top; border-bottom: 1px solid #d5dccf }
         th { background: #f1f5ee }
         td:last-child { min-width: 14rem; max-width: 32rem; white-space: pre-wrap; overflow-wrap: anywhere }
+        .view-record { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: #374c29 }
+        @media (min-width: 768px) { .mobile-scheda { display: none } }
         nav a { color: #374c29 }
     </style>
 </head>
@@ -37,6 +39,7 @@
         </form>
     @else
         <div class="actions">
+            <a class="download" href="{{ route('workshop-office.pdf') }}">Scarica PDF</a>
             <a class="download" href="{{ route('workshop-office.download') }}">Scarica Excel</a>
             <form method="post" action="{{ route('workshop-office.logout') }}">@csrf<button class="logout">Esci</button></form>
         </div>
@@ -45,10 +48,14 @@
         @else
             <div class="scroll" tabindex="0" role="region" aria-label="Registrazioni al laboratorio">
                 <table>
-                    <thead><tr>@foreach (\App\Models\ArtWorkshopRegistration::OFFICE_COLUMNS as $label)<th scope="col">{{ $label }}</th>@endforeach</tr></thead>
+                    <thead><tr><th class="mobile-scheda" scope="col">Scheda</th>@foreach (\App\Models\ArtWorkshopRegistration::OFFICE_COLUMNS as $label)<th scope="col">{{ $label }}</th>@endforeach</tr></thead>
                     <tbody>
                     @foreach ($records as $record)
-                        <tr>@foreach ($record->officeValues() as $value)<td>{{ $value }}</td>@endforeach</tr>
+                        <tr><td class="mobile-scheda"><a class="view-record" href="{{ route('workshop-office.show', $record) }}" aria-label="Apri la registrazione di {{ $record->first_name }} {{ $record->last_name }}">
+                            <x-heroicon-o-eye width="22" height="22" aria-hidden="true" />
+                        </a></td>@foreach ($record->officeValues() as $index => $value)
+                            <td>@if ($index === 1)<a href="{{ route('workshop-office.show', $record) }}">{{ $value }}</a>@else{{ $value }}@endif</td>
+                        @endforeach</tr>
                     @endforeach
                     </tbody>
                 </table>

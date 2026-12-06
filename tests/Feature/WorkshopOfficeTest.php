@@ -18,16 +18,26 @@ class WorkshopOfficeTest extends TestCase
     {
         $email = 'operator@example.test';
         WorkshopOperator::forceCreate(['email' => $email, 'password' => Hash::make('test-only')]);
-        ArtWorkshopRegistration::create([
+        $record = ArtWorkshopRegistration::create([
             'first_name' => 'Mario', 'last_name' => 'Verifica', 'phone' => '001234',
             'interested_in_participating' => true, 'message' => '=test',
         ]);
         $this->get(route('workshop-office.index'))->assertOk()->assertDontSee('001234');
         $this->get(route('workshop-office.download'))->assertForbidden();
+        foreach (['workshop-office.show', 'workshop-office.record-pdf'] as $name) {
+            $this->get(route($name, $record))->assertForbidden();
+        }
+        $this->get(route('workshop-office.pdf'))->assertForbidden();
         $this->post(route('workshop-office.login'), ['email' => $email, 'password' => 'test-only'])
             ->assertRedirect(route('workshop-office.index'));
         $this->assertGuest('web');
         $this->get(route('workshop-office.index'))->assertOk()->assertSee('001234')->assertSee('Scarica Excel');
+        $this->get(route('workshop-office.show', $record))->assertOk()->assertSee('=test')
+            ->assertSee(route('workshop-office.record-pdf', $record));
+        foreach ([route('workshop-office.pdf'), route('workshop-office.record-pdf', $record)] as $url) {
+            $response = $this->get($url)->assertOk()->assertDownload()->assertHeader('Content-Type', 'application/pdf');
+            $this->assertStringStartsWith('%PDF-', $response->getContent());
+        }
         foreach (['/admin', '/admin/users', '/admin/laboratorio-arte', '/agenda', '/uova'] as $path) {
             $this->get($path)->assertRedirect('/admin/login');
         }

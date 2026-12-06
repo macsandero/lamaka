@@ -15,6 +15,7 @@ class ListArtWorkshopRegistrations extends ListRecords
     protected function getHeaderActions(): array
     {
         return [
+            Action::make('pdf')->label('Scarica PDF')->url(route('workshop-office.pdf')),
             Action::make('excel')->label('Scarica Excel')->url(route('workshop-office.download')),
         ];
     }

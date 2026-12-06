@@ -32,6 +32,9 @@ Route::prefix('an-other/gestione')->name('workshop-office.')->controller(Worksho
     Route::get('/', 'index')->name('index');
     Route::post('/accesso', 'login')->middleware('throttle:5,1')->name('login');
     Route::post('/esci', 'logout')->name('logout');
+    Route::get('/registrazioni.pdf', 'pdf')->name('pdf');
+    Route::get('/schede/{id}', 'show')->whereNumber('id')->name('show');
+    Route::get('/schede/{id}/pdf', 'pdf')->whereNumber('id')->name('record-pdf');
     Route::get('/registrazioni.xlsx', 'download')->name('download');
 });
 

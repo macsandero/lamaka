@@ -50,8 +50,7 @@
         [hidden] { display: none !important; }
         .project-actions, .project-contacts { width: 71%; max-width: 1120px; margin: 28px auto 0; }
         .project-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-        .action-item { display: flex; flex-direction: column; gap: 14px; }
-        .action-item p { margin: 0; font-size: 16px; line-height: 1.5; }
+        .actions-intro { grid-column: 1 / -1; margin: 0; font-size: 16px; line-height: 1.5; }
         .project-button {
             display: flex; align-items: center; justify-content: center;
             width: 100%; min-height: 50px; margin-top: auto; padding: 12px 16px;
@@ -96,6 +95,9 @@
         .form-field input[aria-invalid="true"], .form-field textarea[aria-invalid="true"] { border-color: #a32626; }
         .form-field.full-width, .form-help { grid-column: 1 / -1; }
         .form-help { margin: -4px 0 0; font-size: 14px; line-height: 1.5; }
+        .workshop-preferences { grid-column: 1 / -1; display: grid; gap: 4px; }
+        .workshop-preferences label { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 16px; line-height: 1.4; cursor: pointer; }
+        .workshop-preferences input { width: 20px; height: 20px; margin: 0; flex-shrink: 0; accent-color: #3c512b; }
         .form-submit { margin-top: 20px; }
         .form-errors { padding: 12px 16px; margin: 0 0 16px; background: #fff2f2; color: #8c2020; font-size: 16px; line-height: 1.5; }
         .form-errors ul { margin: 0; padding-left: 20px; }
@@ -116,7 +118,6 @@
             .project-details { width: calc(100% - 40px); margin-top: 20px; }
             .project-actions, .project-contacts { width: calc(100% - 40px); }
             .project-actions { gap: 12px; margin-top: 24px; }
-            .action-item p { font-size: 14px; }
             .project-actions .project-button { padding: 12px 8px; min-height: 60px; font-size: 14px; }
             .contact-list { grid-template-columns: minmax(0, 1fr); }
             .content-page h1 { font-size: 26px; }

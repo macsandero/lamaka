@@ -33,14 +33,9 @@
             </div>
         </dl>
         <section class="project-actions" aria-label="Partecipa e scopri il laboratorio">
-            <div class="action-item">
-                <p>Registrati se sei interessato a partecipare o ad essere coinvolto nel prossimo laboratorio.</p>
-                <a class="project-button" href="{{ route('an-other.register') }}" data-open-registration aria-haspopup="dialog" aria-controls="registrazione">REGISTRATI</a>
-            </div>
-            <div class="action-item">
-                <p>Scopri il progetto, le attività e a chi si rivolge il laboratorio.</p>
-                <a class="project-button secondary" href="{{ route('an-other.information') }}">Maggiori informazioni</a>
-            </div>
+            <p class="actions-intro">Registrati se sei interessato a partecipare o ad essere coinvolto nel prossimo laboratorio o scopri di più sul progetto</p>
+            <a class="project-button" href="{{ route('an-other.register') }}" data-open-registration aria-haspopup="dialog" aria-controls="registrazione">REGISTRATI</a>
+            <a class="project-button secondary" href="{{ route('an-other.information') }}">Maggiori informazioni</a>
         </section>
         <details class="project-contacts" id="contatti">
             <summary>Contatti</summary>

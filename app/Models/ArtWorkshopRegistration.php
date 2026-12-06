@@ -11,6 +11,16 @@ class ArtWorkshopRegistration extends Model
         'last_name',
         'phone',
         'email',
+        'interested_in_participating',
+        'available_to_collaborate',
         'message',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'interested_in_participating' => 'boolean',
+            'available_to_collaborate' => 'boolean',
+        ];
+    }
 }

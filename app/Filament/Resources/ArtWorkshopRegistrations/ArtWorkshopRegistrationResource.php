@@ -13,6 +13,7 @@ use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Model;
 use UnitEnum;
@@ -41,6 +42,8 @@ class ArtWorkshopRegistrationResource extends Resource
                 TextColumn::make('last_name')->label('Cognome')->searchable()->sortable(),
                 TextColumn::make('phone')->label('Telefono')->searchable()->placeholder('—'),
                 TextColumn::make('email')->label('Email')->searchable()->placeholder('—')->wrap(),
+                IconColumn::make('interested_in_participating')->label('Partecipazione')->boolean(),
+                IconColumn::make('available_to_collaborate')->label('Collaborazione')->boolean(),
                 TextColumn::make('message')->label('Messaggio')->limit(80)->wrap()->placeholder('—')->toggleable(),
                 TextColumn::make('created_at')->label('Ricevuta')
                     ->dateTime('d/m/Y H:i', timezone: 'Europe/Rome')->sortable(),
@@ -57,6 +60,10 @@ class ArtWorkshopRegistrationResource extends Resource
                 TextEntry::make('last_name')->label('Cognome'),
                 TextEntry::make('phone')->label('Telefono')->placeholder('Non indicato'),
                 TextEntry::make('email')->label('Email')->placeholder('Non indicata'),
+                TextEntry::make('interested_in_participating')->label('Interessato a partecipare')
+                    ->formatStateUsing(fn (bool $state): string => $state ? 'Sì' : 'No'),
+                TextEntry::make('available_to_collaborate')->label('Disponibile a collaborare')
+                    ->formatStateUsing(fn (bool $state): string => $state ? 'Sì' : 'No'),
                 TextEntry::make('message')->label('Messaggio')->placeholder('Nessun messaggio')->columnSpanFull(),
                 TextEntry::make('created_at')->label('Ricevuta')
                     ->dateTime('d/m/Y H:i', timezone: 'Europe/Rome')->columnSpanFull(),

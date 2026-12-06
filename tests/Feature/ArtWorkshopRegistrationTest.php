@@ -21,6 +21,7 @@ class ArtWorkshopRegistrationTest extends TestCase
         $this->get(route('an-other'))
             ->assertOk()
             ->assertSee('REGISTRATI')
+            ->assertSee('Registrati se sei interessato a partecipare o ad essere coinvolto nel prossimo laboratorio o scopri di più sul progetto')
             ->assertSee(route('an-other.information'))
             ->assertSee('nicolbatt@gmail.com')
             ->assertSee('segallapaolo@yahoo.com')
@@ -39,6 +40,8 @@ class ArtWorkshopRegistrationTest extends TestCase
         $this->get(route('an-other.register'))
             ->assertOk()
             ->assertSee('facoltativo')
+            ->assertSee('Sono interessato a partecipare')
+            ->assertSee('Sono disponibile a collaborare')
             ->assertSee('name="first_name"', false)
             ->assertSee('name="last_name"', false);
     }
@@ -48,6 +51,19 @@ class ArtWorkshopRegistrationTest extends TestCase
         return [
             'telefono senza email e messaggio' => [['phone' => '+39 333 1234567']],
             'email senza telefono' => [['email' => 'mario@example.com']],
+            'solo partecipazione' => [[
+                'email' => 'mario@example.com',
+                'interested_in_participating' => '1',
+            ]],
+            'solo collaborazione' => [[
+                'phone' => '3331234567',
+                'available_to_collaborate' => '1',
+            ]],
+            'partecipazione e collaborazione' => [[
+                'email' => 'mario@example.com',
+                'interested_in_participating' => '1',
+                'available_to_collaborate' => '1',
+            ]],
             'entrambi i recapiti e messaggio' => [[
                 'phone' => '3331234567',
                 'email' => 'mario@example.com',
@@ -71,6 +87,8 @@ class ArtWorkshopRegistrationTest extends TestCase
             'phone' => $contact['phone'] ?? null,
             'email' => $contact['email'] ?? null,
             'message' => $contact['message'] ?? null,
+            'interested_in_participating' => (bool) ($contact['interested_in_participating'] ?? false),
+            'available_to_collaborate' => (bool) ($contact['available_to_collaborate'] ?? false),
         ]);
         $this->assertDatabaseCount('booking_submissions', 0);
     }
@@ -87,6 +105,7 @@ class ArtWorkshopRegistrationTest extends TestCase
             'nome troppo lungo' => [['first_name' => str_repeat('a', 101)], ['first_name']],
             'messaggio troppo lungo' => [['message' => str_repeat('a', 5001)], ['message']],
             'nome non testuale' => [['first_name' => ['Mario']], ['first_name']],
+            'preferenza non valida' => [['interested_in_participating' => 'altro'], ['interested_in_participating']],
         ];
     }
 
@@ -175,6 +194,8 @@ class ArtWorkshopRegistrationTest extends TestCase
             ->assertSee('Rossi')
             ->assertSee('3331234567')
             ->assertSee('mario@example.com')
+            ->assertSee('Interessato a partecipare')
+            ->assertSee('Disponibile a collaborare')
             ->assertSee('Vorrei partecipare al laboratorio.');
 
         $this->assertFalse(ArtWorkshopRegistrationResource::canCreate());

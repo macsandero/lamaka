@@ -38,7 +38,6 @@
             .project-subtitle { margin-top: 8px; font-size: 24px; }
             .project-description { max-width: 540px; margin-top: 12px; font-size: 20px; line-height: 1.4; text-wrap: balance; }
             .project-image { width: calc(100% - 40px); margin-top: 36px; }
-            .project-image img { aspect-ratio: 3 / 4; }
         }
     </style>
 </head>
